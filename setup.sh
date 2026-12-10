@@ -62,7 +62,11 @@ if [[ "$MODE" == check ]]; then
   exit "$result"
 fi
 if [[ -z "$BREW" ]]; then
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  if ! homebrew_installer="$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"; then
+    echo 'Failed to download the Homebrew installer. Check your internet connection and rerun setup.' >&2
+    exit 1
+  fi
+  /bin/bash -c "$homebrew_installer"
   case "$(uname -m)" in
     arm64) BREW=/opt/homebrew/bin/brew ;;
     *) BREW=/usr/local/bin/brew ;;
