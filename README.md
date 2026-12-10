@@ -7,14 +7,14 @@
 Откройте Terminal и выполните:
 
 ```bash
-git clone https://github.com/kostinos/ITERM2_my_setings.git && (cd ITERM2_my_setings && bash setup.sh --shell)
+( setup_dir="$(mktemp -d)" && curl -fsSL https://github.com/kostinos/ITERM2_my_setings/archive/refs/heads/main.tar.gz -o "$setup_dir/setup.tar.gz" && tar -xzf "$setup_dir/setup.tar.gz" -C "$setup_dir" && bash "$setup_dir/ITERM2_my_setings-main/setup.sh" --shell )
 ```
 
-Команда устанавливает пакеты из `Brewfile`, добавляет профиль iTerm2 и настраивает zsh. Уберите `--shell`, если хотите пропустить настройку zsh. Если Git ещё недоступен, выполните `xcode-select --install` и дождитесь установки Command Line Tools. На рабочем Mac сначала дождитесь завершения корпоративной настройки.
+Команда скачивает архив встроенными средствами macOS, устанавливает пакеты из `Brewfile`, добавляет профиль iTerm2 и настраивает zsh. Git для скачивания не нужен. При установке Homebrew macOS может запросить установку Command Line Tools. Уберите `--shell`, если хотите пропустить настройку zsh. На рабочем Mac сначала дождитесь завершения корпоративной настройки.
 
 ## Предварительный просмотр и проверка
 
-1. Если хотите сначала увидеть план или изменить список пакетов, скачайте репозиторий отдельно и запустите предварительный просмотр:
+1. Если хотите сначала увидеть план или изменить список пакетов, скачайте репозиторий отдельно и запустите предварительный просмотр. Для этого варианта нужен Git. Если его ещё нет, выполните `xcode-select --install` и дождитесь установки Command Line Tools.
 
    ```bash
    git clone https://github.com/kostinos/ITERM2_my_setings.git
@@ -25,7 +25,7 @@ git clone https://github.com/kostinos/ITERM2_my_setings.git && (cd ITERM2_my_set
    При необходимости отредактируйте `Brewfile` и запустите `bash setup.sh --shell`. Если Homebrew отсутствует, скрипт скачает официальный установщик. При сбое скачивания проверьте подключение к интернету и повторите запуск. Запускайте скрипт от обычного пользователя. Установщики могут запросить пароль администратора или действия в интерфейсе macOS.
 
 2. Откройте iTerm2 → Settings → Profiles, выберите **Kostinos** и назначьте его основным через Other Actions → Set as Default. Начните новую сессию терминала.
-3. Проверьте результат из папки `ITERM2_my_setings`:
+3. Проверьте результат из папки со скачанным репозиторием:
 
    ```bash
    bash setup.sh --check --shell
