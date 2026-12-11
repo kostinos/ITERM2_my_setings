@@ -37,6 +37,7 @@ if [[ "$MODE" == dry-run ]]; then
   echo 'Plan: install Homebrew if missing, then Brewfile packages without planned upgrades.'
   echo "Install iTerm2 dynamic profile: $PROFILE"
   echo 'Existing Default profile is preserved; select Kostinos in iTerm2 manually.'
+  echo 'Apply exported Atoll preferences on first setup.'
   if [[ "$SHELL_SETUP" == 1 ]]; then
     echo 'Install Oh My Zsh if missing; add a managed shell fragment to .zshrc.'
     echo 'Back up changed files; configure robbyrussell, git, completions and highlighting.'
@@ -90,6 +91,11 @@ install_file() {
   if ! cmp -s "$1" "$2"; then backup "$2"; cp "$1" "$2"; fi
 }
 "$BREW" bundle install --file="$ROOT/Brewfile" --no-upgrade
+ATOLL_DOMAIN=com.Ebullioscopic.Atoll
+if ! /usr/bin/pgrep -x Atoll >/dev/null &&
+   ! /usr/bin/defaults read "$ATOLL_DOMAIN" >/dev/null 2>&1; then
+  /usr/bin/defaults import "$ATOLL_DOMAIN" "$ROOT/Atoll.defaults.plist"
+fi
 mkdir -p "$PROFILE_DIR"
 install_file "$ROOT/iTerm2-Dynamic.json" "$PROFILE"
 if [[ "$SHELL_SETUP" == 1 ]]; then
